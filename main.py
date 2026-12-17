@@ -3,6 +3,7 @@ import cv2
 import numpy as np
 
 from camera import Camera
+from draw import draw_line
 from eye_detector import detect
 
 if __name__ == "__main__":
@@ -16,14 +17,9 @@ if __name__ == "__main__":
                 continue
 
             faces = detect(frame)
-            # iterate trough the faces and its eye positions
-            for face in faces:
-                for ex, ey, ew, eh in face:
-                    cv2.rectangle(frame, (ex, ey), (ex + ew, ey + eh), (0, 255, 0), 2)
-
+            draw_line(frame, faces)
             cv2.imshow("Oczy", frame)
-            if cv2.waitKey(1) & 0xFF == ord('q'):
+            if cv2.waitKey(1) & 0xFF == ord("q"):
                 break
 
 cv2.destroyAllWindows()
-                
